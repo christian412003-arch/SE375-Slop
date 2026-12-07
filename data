@@ -1,1 +1,28 @@
+# Statapult DOE – Project Proposal Data
 
+Converted from `Project_Proposal_Excel.xlsx`.
+
+| File | Contents |
+|---|---|
+| `full_factorial.csv` | 2³ full factorial, 4 replicates (32 trials), with measured launch distance |
+| `fractional_factorial.csv` | Fractional factorial run plan (16 trials), launch distance not yet recorded |
+| `factor_levels.csv` | Low/high setting for each factor |
+
+## Factors
+
+| Factor | Low | High |
+|---|---|---|
+| Hook position | 1 | 5 |
+| Stop angle | 1 | 6 |
+| Tension pin | 1 | 4 |
+
+Response: launch distance in inches.
+
+## Loading in R
+
+```r
+full <- read.csv("full_factorial.csv")
+full[, 2:4] <- lapply(full[, 2:4], factor)
+model <- aov(launch_distance_in ~ hook_position * stop_angle * tension_pin, data = full)
+summary(model)
+```
